@@ -1,0 +1,72 @@
+syntax = "proto3"
+
+option csharp_namespace = "CrudGrpc.Server.Protos";
+
+import "google/protobuf/empty.proto";
+import "google/api/annotations.proto";
+import "google/api/http.proto";
+package product;
+
+message Product {
+    int32 id = 1;
+    string name = 2;
+    string description = 3;
+    double price = 4;
+}
+
+message GetProductRequest {
+    int32 id = 1;
+}
+
+message ProductListResponse {
+    repeated Product products = 1;
+}
+
+message CreateProductRequest {
+    string name = 1;
+    string description = 2;
+    double price = 3;
+}
+
+message UpdateProductRequest {
+    int32 id = 1;
+}
+
+message DeleteProductRequest {
+    int32 id = 1;
+}
+
+service ProductProtoService {
+    rpc GetProduct(GetProductRequest) return (Product)
+    {
+        option (google.api.http) = {
+            get: "/products/{id}"
+        };
+    }
+    rpc ListProduct(google.protobuf.Empty) return (ProductListResponse)
+    {
+        option (google.api.http) = {
+            get: "/product",
+        };
+    }
+    rpc CreateProduct(CreateProductRequest) return (Product)
+    {
+        option (google.api.http) = {
+            post: "/product",
+            body: "*"
+        };
+    }
+    rpc UpdateProduct(UpdateProductRequest) return (Product)
+        {
+        option (google.api.http) = {
+            post: "/product",
+            body: "*"
+        };
+    }
+    rpc DeleteProduct(DeleteProductRequest) return (google.protobuf.Empty)
+        {
+        option (google.api.http) = {
+            delete: "/products/{id}"
+        };
+    }
+}
