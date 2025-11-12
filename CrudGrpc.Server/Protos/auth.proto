@@ -1,0 +1,16 @@
+syntax = "proto3"
+
+option csharp_namespace = "CrudGrpc.Server.Protos";
+
+import "google/protobuf/empty.proto";
+import "google/api/http.proto";
+package auth;
+
+message CreateIdentityResponse{string token = 1;}
+
+
+
+service AuthProtoService {
+    rpc GenerateToken(google.protobuf.Empty) return (CreateIdentityResponse);
+    
+}
